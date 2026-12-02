@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FAHD KHALED BARBERSHOP | صالون فهد خالد</title>
+
+    <!-- Google Fonts: Cairo, Tajawal & Montserrat for English Logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- html2pdf.js for clean Arabic RTL PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                        logo: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#0f0f0f',
+                            card: '#111111',
+                            elevated: '#181818',
+                            border: '#262626',
+                            muted: '#8e8e93',
+                            white: '#ffffff',
+                            offwhite: '#f5f5f5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 10px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes splashFadeOut {
+            0% { opacity: 1; visibility: visible; }
+            82% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        @keyframes logoPulse {
+            0% { transform: scale(0.95); opacity: 0; }
+            45% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .splash-screen {
+            animation: splashFadeOut 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .splash-logo {
+            animation: logoPulse 1.05s ease-out forwards;
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableArea, #printableArea * {
+                visibility: visible;
+            }
+            #printableArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#0a0a0a] text-white selection:bg-white selection:text-black">
+
+    <!-- SPLASH SCREEN -->
+    <div id="splashScreen" class="splash-screen fixed inset-0 z-50 bg-[#0a0a0a] flex flex-col items-center justify-center px-6">
+        <div class="splash-logo flex flex-col items-center text-center">
+            <div class="w-20 h-20 rounded-2xl bg-white text-black flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                <!-- Straight Razor Emblem -->
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M47.5 11.5C49.5 9.5 52.8 9.5 54.8 11.5C56.8 13.5 56.8 16.8 54.8 18.8L31.5 42.1C30.2 43.4 28.4 44.1 26.5 44.1H21L47.5 11.5Z" fill="currentColor"/>
+                    <path d="M49.5 16.5L16.5 49.5C14.3 51.7 10.7 51.7 8.5 49.5C6.3 47.3 6.3 43.7 8.5 41.5L36.5 13.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="49" cy="15" r="2" fill="#ffffff"/>
+                </svg>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="text-center" dir="ltr">
+                    <h1 class="font-logo font-black text-2xl sm:text-3xl tracking-wider text-white leading-none">FAHD KHALED</h1>
+                    <p class="font-logo font-bold text-xs tracking-[0.38em] text-neutral-300 mt-1.5">BARBERSHOP</p>
+                </div>
+                <svg class="w-9 h-9 text-white shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M48 10C50.5 8 54 8.5 55.5 11C57 13.5 56 16.5 54 18.5L31 41.5C29.5 43 27.5 43.5 25.5 43.5H19.5L48 10Z" fill="white"/>
+                    <path d="M51 15L16 50C13.8 52.2 10.2 52.2 8 50C5.8 47.8 5.8 44.2 8 42L37 13" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="50" cy="14" r="2" fill="#0a0a0a"/>
+                </svg>
+            </div>
+            <div class="mt-8 w-32 h-1 bg-neutral-900 rounded-full overflow-hidden">
+                <div class="h-full bg-white w-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN MOBILE APP SHELL -->
+    <div class="w-full max-w-md min-h-screen bg-[#111111] border-x border-brand-border flex flex-col relative shadow-2xl">
+
+        <!-- PERSISTENT TOP HEADER -->
+        <header class="sticky top-0 z-30 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-brand-border px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('services')">
+                <div dir="ltr" class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <span class="font-logo font-black text-base sm:text-lg tracking-wider text-white leading-none">FAHD KHALED</span>
+                        <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M48 10C50.5 8 54 8.5 55.5 11C57 13.5 56 16.5 54 18.5L31 41.5C29.5 43 27.5 43.5 25.5 43.5H19.5L48 10Z" fill="white"/>
+                            <path d="M51 15L16 50C13.8 52.2 10.2 52.2 8 50C5.8 47.8 5.8 44.2 8 42L37 13" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="50" cy="14" r="2" fill="#0a0a0a"/>
+                        </svg>
+                    </div>
+                    <span class="font-logo font-bold text-[9px] tracking-[0.34em] text-neutral-400 mt-1">BARBERSHOP</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Direct WhatsApp Quick Button (01094044076) -->
+                <a id="headerWhatsappLink" href="https://api.whatsapp.com/send?phone=201094044076" target="_blank" rel="noopener noreferrer" title="واتساب الصالون 01094044076" class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center hover:bg-emerald-500/25 transition active:scale-95">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                </a>
+
+                <!-- Mode Toggle Button (Client vs Admin) -->
+                <button id="modeToggleBtn" type="button" onclick="handleModeToggle()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-brand-border bg-brand-elevated hover:bg-neutral-800 transition active:scale-95">
+                    <i data-lucide="shield" class="w-3.5 h-3.5 text-white"></i>
+                    <span id="modeToggleLabel">الإدارة</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== CLIENT VIEW ==================== -->
+        <main id="clientView" class="flex-1 pb-32">
+
+            <!-- TAB 1: SERVICES & MENU -->
+            <section id="tab-services" class="fade-in">
+                <!-- Hero Banner -->
+                <div class="p-4 pb-3">
+                    <div class="rounded-2xl bg-gradient-to-bl from-neutral-900 via-[#141414] to-[#0a0a0a] border border-brand-border p-5 relative overflow-hidden">
+                        <div class="relative z-10">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-white text-[11px] font-semibold mb-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                يومياً من 12:00 ظهراً حتى 2:00 بعد منتصف الليل
+                            </span>
+                            <h2 class="text-xl font-extrabold text-white leading-snug">أهلاً بك في صالون فهد خالد</h2>
+                            <p class="text-xs text-neutral-400 mt-1 leading-relaxed">اختر خدماتك والحلاق المفضل وموعدك، وسيتم حساب الوقت الإجمالي وتجهيز رسالة الحجز لواتساب الصالون.</p>
+                            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                <span class="text-neutral-400">واتساب واستفسارات الصالون:</span>
+                                <a id="bannerWhatsappLink" href="https://api.whatsapp.com/send?phone=201094044076" target="_blank" rel="noopener noreferrer" class="font-extrabold text-emerald-400 flex items-center gap-1 hover:underline" dir="ltr">
+                                    <span id="bannerPhoneText">01094044076</span>
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <svg class="w-28 h-28 text-white/[0.04] absolute -left-3 -bottom-3 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                            <path d="M48 10C50.5 8 54 8.5 55.5 11C57 13.5 56 16.5 54 18.5L31 41.5C29.5 43 27.5 43.5 25.5 43.5H19.5L48 10Z" fill="white"/>
+                            <path d="M51 15L16 50C13.8 52.2 10.2 52.2 8 50C5.8 47.8 5.8 44.2 8 42L37 13" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="px-4 mb-3">
+                    <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Services List -->
+                <div class="px-4 space-y-2.5" id="servicesListContainer">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- TAB 2: COMPLETE BOOKING FLOW -->
+            <section id="tab-book" class="hidden fade-in p-4 space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white">تفاصيل الحجز</h2>
+                        <p class="text-xs text-neutral-400">اختر الحلاق والموعد المناسب لوقت خدماتك</p>
+                    </div>
+                    <button type="button" onclick="switchTab('services')" class="text-xs text-neutral-300 underline hover:text-white font-bold">تعديل المنيو</button>
+                </div>
+
+                <!-- Selected Services & Total Duration Summary Box -->
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-4">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-bold text-neutral-400">الخدمات المختارة</span>
+                        <span id="bookingTotalDurationBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-white text-[11px] font-bold flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3 h-3"></i>
+                            <span id="bookingTotalDurationText">0 دقيقة</span>
+                        </span>
+                    </div>
+                    <div id="bookingSummaryItems" class="space-y-2 text-sm">
+                        <!-- Dynamic -->
+                    </div>
+                    <div class="border-t border-brand-border mt-3 pt-3 flex items-center justify-between">
+                        <span class="text-sm font-bold text-white">التكلفة التقديرية</span>
+                        <span id="bookingTotalPrice" class="text-lg font-black text-white">0 ج</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: BARBER SELECTION -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-extrabold text-white">1. اختر الحلاق المفضل</label>
+                        <span class="text-[11px] text-neutral-400">مواعيد كل حلاق مستقلة</span>
+                    </div>
+                    <div id="barbersGrid" class="grid grid-cols-2 gap-2.5">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- STEP 2: DATE SELECTION -->
+                <div class="space-y-2.5">
+                    <label class="block text-xs font-extrabold text-white">2. اختر التاريخ</label>
+                    <input type="date" id="bookingDateInput" class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white transition">
+                </div>
+
+                <!-- STEP 3: SMART DURATION-AWARE TIME SLOTS -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-extrabold text-white">3. اختر موعد البداية المتاح</label>
+                        <span class="text-[11px] text-neutral-400">12:00 ظهراً - 2:00 ص</span>
+                    </div>
+
+                    <div id="selectedSlotPreviewBox" class="hidden rounded-xl bg-white/10 border border-white/20 p-3 flex items-center justify-between text-xs">
+                        <span class="text-neutral-300">وقت الجلسة الكاملة:</span>
+                        <span id="selectedSlotRangeText" class="font-extrabold text-white"></span>
+                    </div>
+
+                    <div id="timeSlotsGrid" class="grid grid-cols-3 gap-2">
+                        <!-- Dynamic Time Slots -->
+                    </div>
+
+                    <div class="flex items-center gap-4 pt-1 text-[11px] text-neutral-400">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-card border border-brand-border"></span> متاح</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-white"></span> اختيارك</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-neutral-900 border border-neutral-800 opacity-50"></span> مشغول / غير متسع</span>
+                    </div>
+                </div>
+
+                <!-- STEP 4: CLIENT INFO FORM -->
+                <div class="space-y-3 pt-1">
+                    <label class="block text-xs font-extrabold text-white">4. بيانات العميل</label>
+                    <input type="text" id="clientNameInput" placeholder="الاسم بالكامل" class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white transition">
+                    <input type="tel" id="clientPhoneInput" placeholder="رقم الموبايل / واتساب (مثال: 010xxxxxxxx)" class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white transition text-right" dir="ltr">
+                    <textarea id="clientNotesInput" rows="2" placeholder="ملاحظات إضافية للحلاق (اختياري)..." class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white transition"></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <button type="button" onclick="submitBooking()" class="w-full py-3.5 rounded-xl bg-white text-black font-extrabold text-sm hover:bg-neutral-200 transition active:scale-[0.99] shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>تأكيد الحجز وإرسال التفاصيل واتساب</span>
+                    </button>
+                    <p class="text-[11px] text-center text-neutral-400">سيتم تجهيز وفتح رسالة الحجز لواتساب الصالون (<span id="confirmNotePhone" dir="ltr">01094044076</span>)</p>
+                </div>
+            </section>
+
+            <!-- TAB 3: MY BOOKINGS -->
+            <section id="tab-mybookings" class="hidden fade-in p-4 space-y-4">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">حجوزاتي</h2>
+                    <p class="text-xs text-neutral-400">تابع مواعيدك أو أعد إرسال تذكرة الحجز لواتساب الصالون</p>
+                </div>
+                <div id="myBookingsList" class="space-y-3">
+                    <!-- Dynamic -->
+                </div>
+            </section>
+
+            <!-- TAB 4: SALON INFO & CONTACT -->
+            <section id="tab-info" class="hidden fade-in p-4 space-y-4">
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-6 flex flex-col items-center text-center">
+                    <div dir="ltr" class="mb-3">
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="font-logo font-black text-xl tracking-wider text-white">FAHD KHALED</span>
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 64 64" fill="none">
+                                <path d="M48 10C50.5 8 54 8.5 55.5 11C57 13.5 56 16.5 54 18.5L31 41.5C29.5 43 27.5 43.5 25.5 43.5H19.5L48 10Z" fill="white"/>
+                                <path d="M51 15L16 50C13.8 52.2 10.2 52.2 8 50C5.8 47.8 5.8 44.2 8 42L37 13" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                                <circle cx="50" cy="14" r="2" fill="#0a0a0a"/>
+                            </svg>
+                        </div>
+                        <p class="font-logo font-bold text-[10px] tracking-[0.35em] text-neutral-400 mt-1">BARBERSHOP</p>
+                    </div>
+                    <p class="text-xs text-neutral-400 max-w-xs leading-relaxed">
+                        وجهتك الأولى للعناية المتكاملة بالرجل. نخبة من أمهر الحلاقين: فهد خالد، عبد الرحمن، محمد هاني، ويوسف.
+                    </p>
+                </div>
+
+                <!-- Barbers Team Showcase -->
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-4 space-y-3">
+                    <h3 class="text-xs font-extrabold text-white">فريق الحلاقين</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="p-3 rounded-xl bg-[#0a0a0a] border border-brand-border flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-white text-black font-black text-xs flex items-center justify-center">ف</div>
+                            <div>
+                                <p class="text-xs font-bold text-white">فهد خالد</p>
+                                <p class="text-[10px] text-neutral-400">Founder & Master</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#0a0a0a] border border-brand-border flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-neutral-800 text-white font-black text-xs flex items-center justify-center">ع</div>
+                            <div>
+                                <p class="text-xs font-bold text-white">عبد الرحمن</p>
+                                <p class="text-[10px] text-neutral-400">Senior Barber</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#0a0a0a] border border-brand-border flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-neutral-800 text-white font-black text-xs flex items-center justify-center">م</div>
+                            <div>
+                                <p class="text-xs font-bold text-white">محمد هاني</p>
+                                <p class="text-[10px] text-neutral-400">Senior Barber</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#0a0a0a] border border-brand-border flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-neutral-800 text-white font-black text-xs flex items-center justify-center">ي</div>
+                            <div>
+                                <p class="text-xs font-bold text-white">يوسف</p>
+                                <p class="text-[10px] text-neutral-400">Barber Stylist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Working Hours & Contact -->
+                <div class="rounded-2xl bg-brand-card border border-brand-border divide-y divide-brand-border">
+                    <div class="p-4 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-elevated flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">مواعيد العمل</h3>
+                            <p class="text-xs text-neutral-400 mt-0.5">يومياً من الساعة 12:00 ظهراً حتى 2:00 بعد منتصف الليل</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-elevated flex items-center justify-center shrink-0">
+                            <i data-lucide="phone" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <div class="flex-1 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-white">رقم الصالون وواتساب</h3>
+                                <p id="infoSalonPhoneDisplay" class="text-xs text-emerald-400 font-bold mt-0.5" dir="ltr">01094044076</p>
+                            </div>
+                            <a id="directCallBtn" href="tel:01094044076" class="px-3 py-1.5 rounded-lg bg-brand-elevated border border-brand-border text-xs font-bold text-white hover:bg-neutral-800">اتصال</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="grid grid-cols-2 gap-3">
+                    <a id="infoWhatsappBtn" href="https://api.whatsapp.com/send?phone=201094044076" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-emerald-500 text-black font-extrabold text-xs flex items-center justify-center gap-2 hover:bg-emerald-400 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>تواصل واتساب</span>
+                    </a>
+                    <button type="button" onclick="copySalonLink()" class="py-3 px-4 rounded-xl bg-brand-card border border-brand-border text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-brand-elevated transition">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span>مشاركة / نسخ الرابط</span>
+                    </button>
+                </div>
+
+                <!-- Publish as Live Public Link Guide -->
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                            <i data-lucide="globe" class="w-4 h-4 text-white"></i>
+                            <span>تحويل التطبيق إلى لينك مباشر للعملاء</span>
+                        </h3>
+                        <button type="button" onclick="openPublishGuideModal()" class="text-[11px] font-bold underline text-neutral-300 hover:text-white">
+                            خطوات النشر
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-neutral-400 leading-relaxed">
+                        ارفع هذا الملف (<span dir="ltr" class="text-neutral-200 font-semibold">fahd_khaled_barbershop.html</span>) مجاناً خلال دقيقة على Netlify Drop أو GitHub Pages أو Vercel للحصول على رابط يدخل عليه العملاء مباشرة من هواتفهم.
+                    </p>
+                </div>
+            </section>
+
+            <!-- FLOATING CART BAR -->
+            <div id="floatingCartBar" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-20">
+                <div class="bg-white text-black rounded-2xl p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.95)] flex items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="cartCountBadge" class="px-2 py-0.5 rounded-md bg-black text-white text-xs font-extrabold">0</span>
+                            <span class="text-xs font-bold text-neutral-700">خدمات</span>
+                            <span class="text-neutral-400">•</span>
+                            <span id="cartDurationText" class="text-xs font-extrabold text-neutral-800 flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                0 د
+                            </span>
+                        </div>
+                        <p id="cartTotalText" class="text-base font-black text-black mt-0.5">0 ج</p>
+                    </div>
+                    <button type="button" onclick="switchTab('book')" class="px-4 py-2.5 rounded-xl bg-black text-white text-xs font-extrabold flex items-center gap-1.5 hover:bg-neutral-800 transition active:scale-95 shrink-0">
+                        <span>اختر الحلاق والموعد</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BOTTOM NAVIGATION BAR (Client) -->
+            <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#0a0a0a]/95 backdrop-blur-md border-t border-brand-border px-2 py-2 flex items-center justify-around z-30">
+                <button type="button" onclick="switchTab('services')" id="nav-services" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-white">
+                    <i data-lucide="scissors" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-bold">المنيو</span>
+                </button>
+                <button type="button" onclick="switchTab('book')" id="nav-book" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-neutral-500">
+                    <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-bold">حجز موعد</span>
+                </button>
+                <button type="button" onclick="switchTab('mybookings')" id="nav-mybookings" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-neutral-500 relative">
+                    <i data-lucide="ticket" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-bold">حجوزاتي</span>
+                    <span id="myBookingsBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-white"></span>
+                </button>
+                <button type="button" onclick="switchTab('info')" id="nav-info" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-neutral-500">
+                    <i data-lucide="store" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-bold">الصالون</span>
+                </button>
+            </nav>
+        </main>
+
+        <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+        <main id="adminView" class="hidden flex-1 pb-24 p-4 space-y-5 fade-in">
+            <!-- Admin Header Info -->
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold text-neutral-400">لوحة تحكم الإدارة</span>
+                    <h2 class="text-lg font-extrabold text-white">إدارة صالون فهد خالد</h2>
+                </div>
+                <button type="button" onclick="openWalkInModal()" class="px-3.5 py-2 rounded-xl bg-white text-black text-xs font-extrabold flex items-center gap-1.5 hover:bg-neutral-200 transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>حجز سريع</span>
+                </button>
+            </div>
+
+            <!-- Live KPI Cards -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-3 text-center">
+                    <p class="text-[11px] text-neutral-400">حجوزات اليوم</p>
+                    <p id="statTodayCount" class="text-xl font-black text-white mt-1">0</p>
+                </div>
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-3 text-center">
+                    <p class="text-[11px] text-neutral-400">قيد الانتظار</p>
+                    <p id="statPendingCount" class="text-xl font-black text-amber-400 mt-1">0</p>
+                </div>
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-3 text-center">
+                    <p class="text-[11px] text-neutral-400">إيراد اليوم</p>
+                    <p id="statTodayRevenue" class="text-lg font-black text-emerald-400 mt-1">0 ج</p>
+                </div>
+            </div>
+
+            <!-- END OF DAY PDF EXPORT, PREVIEW/PRINT & CLEAR DATA CARD -->
+            <div class="rounded-2xl bg-gradient-to-bl from-neutral-900 to-brand-card border-2 border-white/20 p-4 space-y-3 shadow-lg">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center shrink-0">
+                        <i data-lucide="file-down" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-white">تقفيل اليوم وتنزيل سجل الحجوزات PDF</h3>
+                        <p class="text-[10px] text-neutral-400">احفظ تقرير اليوم PDF على هاتفك ثم امسح الحجوزات لبدء يوم جديد</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2">
+                    <button id="exportPdfBtn" type="button" onclick="exportBookingsPDF()" class="w-full py-3 px-4 rounded-xl bg-white text-black text-xs font-black flex items-center justify-center gap-2 hover:bg-neutral-200 transition active:scale-95 shadow">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>تنزيل تقرير اليوم PDF</span>
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="openPdfPreviewModal()" class="py-2.5 px-3 rounded-xl bg-brand-elevated border border-brand-border text-white text-[11px] font-bold flex items-center justify-center gap-1.5 hover:bg-neutral-800 transition">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            <span>معاينة / طباعة</span>
+                        </button>
+                        <button type="button" onclick="openClearConfirmModal()" class="py-2.5 px-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-[11px] font-extrabold flex items-center justify-center gap-1.5 hover:bg-red-500/25 transition active:scale-95">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>مسح الحجوزات</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Sub-Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-brand-card border border-brand-border">
+                <button type="button" onclick="switchAdminTab('appointments')" id="adminSubTab-appointments" class="py-2 rounded-lg bg-white text-black text-[11px] font-extrabold transition">الحجوزات</button>
+                <button type="button" onclick="switchAdminTab('manageServices')" id="adminSubTab-manageServices" class="py-2 rounded-lg text-neutral-400 text-[11px] font-bold transition">المنيو والمدد</button>
+                <button type="button" onclick="switchAdminTab('settings')" id="adminSubTab-settings" class="py-2 rounded-lg text-neutral-400 text-[11px] font-bold transition">رقم الواتساب</button>
+            </div>
+
+            <!-- ADMIN SUB-TAB 1: APPOINTMENTS BY BARBER -->
+            <div id="adminSection-appointments" class="space-y-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="adminBarberFilterPills">
+                    <!-- Dynamic -->
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <input type="date" id="adminDateFilter" onchange="renderAdminAppointments()" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+                    <select id="adminFilterStatus" onchange="renderAdminAppointments()" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+                        <option value="all">كل الحالات</option>
+                        <option value="confirmed">مؤكد</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="cancelled">ملغي</option>
+                    </select>
+                </div>
+                <div id="adminAppointmentsList" class="space-y-3">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+
+            <!-- ADMIN SUB-TAB 2: MANAGE SERVICES, PRICES & DURATIONS -->
+            <div id="adminSection-manageServices" class="hidden space-y-4">
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-4 space-y-3">
+                    <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>إضافة خدمة جديدة للمنيو</span>
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" id="newServiceName" placeholder="اسم الخدمة" class="col-span-2 bg-[#0a0a0a] border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white">
+                        <select id="newServiceCategory" class="bg-[#0a0a0a] border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+                            <option value="قص وتصفيف وباقات">قص وتصفيف وباقات</option>
+                            <option value="فرد وصبغة وعناية">فرد وصبغة وعناية</option>
+                            <option value="جلسات البشرة والعريس">جلسات البشرة والعريس</option>
+                        </select>
+                        <input type="number" id="newServicePrice" placeholder="السعر (ج)" class="bg-[#0a0a0a] border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="newServiceDuration" placeholder="المدة بالدقائق" value="30" class="flex-1 bg-[#0a0a0a] border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white">
+                        <label class="flex items-center gap-1.5 text-[11px] text-neutral-300 px-2">
+                            <input type="checkbox" id="newServiceStartsFrom" class="accent-white">
+                            <span>يبدأ من</span>
+                        </label>
+                        <button type="button" onclick="addNewService()" class="px-4 py-2.5 rounded-xl bg-white text-black text-xs font-extrabold hover:bg-neutral-200 transition">إضافة</button>
+                    </div>
+                </div>
+
+                <div id="adminServicesList" class="space-y-2.5">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+
+            <!-- ADMIN SUB-TAB 3: WHATSAPP NUMBER SETTINGS -->
+            <div id="adminSection-settings" class="hidden space-y-4">
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-4 space-y-3">
+                    <h3 class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                        <span>رقم واتساب الصالون لاستقبال الحجوزات</span>
+                    </h3>
+                    <p class="text-[11px] text-neutral-400 leading-relaxed">
+                        عند قيام أي عميل بتأكيد حجزه، يتم تجهيز رسالة تحتوي على كافة تفاصيل الحجز وتوجيهها إلى هذا الرقم:
+                    </p>
+                    <input type="tel" id="adminWhatsappInput" value="01094044076" dir="ltr" class="w-full bg-[#0a0a0a] border border-brand-border rounded-xl px-4 py-3 text-sm font-extrabold text-white text-right focus:outline-none focus:border-white">
+                    <button type="button" onclick="saveSalonWhatsappSetting()" class="w-full py-3 rounded-xl bg-white text-black text-xs font-extrabold hover:bg-neutral-200 transition">حفظ رقم الواتساب</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS & TOASTS ==================== -->
+
+    <!-- ADMIN PIN LOGIN MODAL (PIN: 9999) -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-xs rounded-2xl bg-brand-card border border-brand-border p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-white text-black mx-auto flex items-center justify-center">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-white">دخول الإدارة</h3>
+                <p class="text-xs text-neutral-400 mt-1">أدخل الرمز السري للوصول للوحة التحكم</p>
+            </div>
+            <input type="password" id="adminPinInput" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full bg-[#0a0a0a] border border-brand-border rounded-xl py-3 text-center text-xl font-black tracking-[0.5em] text-white focus:outline-none focus:border-white">
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="closePinModal()" class="py-2.5 rounded-xl bg-brand-elevated text-neutral-300 text-xs font-bold">إلغاء</button>
+                <button type="button" onclick="verifyAdminPin()" class="py-2.5 rounded-xl bg-white text-black text-xs font-extrabold">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING RECEIPT / TICKET MODAL -->
+    <div id="ticketModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-white text-black p-6 space-y-4 relative overflow-hidden shadow-2xl">
+            <div class="text-center border-b border-dashed border-neutral-300 pb-4">
+                <div class="w-11 h-11 rounded-full bg-black text-white mx-auto flex items-center justify-center mb-2">
+                    <i data-lucide="check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-black">تم تسجيل حجزك بنجاح!</h3>
+                <p class="font-logo font-bold text-[10px] tracking-[0.25em] text-neutral-500 mt-0.5">FAHD KHALED BARBERSHOP</p>
+            </div>
+
+            <div id="ticketDetails" class="space-y-2 text-xs">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div class="rounded-2xl bg-neutral-100 border border-neutral-300 p-3 space-y-1.5 text-right">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-neutral-700">الرسالة الجاهزة لواتساب الصالون (01094044076):</span>
+                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">جاهزة للإرسال</span>
+                </div>
+                <pre id="ticketMessagePreview" class="text-[11px] leading-relaxed text-neutral-800 whitespace-pre-wrap font-sans bg-white p-2.5 rounded-xl border border-neutral-200 max-h-36 overflow-y-auto"></pre>
+            </div>
+
+            <div class="space-y-2 pt-1">
+                <button type="button" onclick="copyLastBookingText()" class="w-full py-3 px-4 rounded-xl bg-black text-white text-xs font-black hover:bg-neutral-800 transition flex items-center justify-center gap-2 shadow">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>نسخ نص الحجز</span>
+                </button>
+                <a id="ticketWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 text-white text-xs font-black hover:bg-emerald-700 transition flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>فتح واتساب الصالون 01094044076</span>
+                </a>
+                <a id="ticketWhatsappApiBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-950/80 text-emerald-200 text-[11px] font-bold hover:bg-emerald-900 transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>رابط بديل (api.whatsapp.com) إذا لم يفتح الأول</span>
+                </a>
+                <button type="button" onclick="closeTicketModal()" class="w-full py-2.5 rounded-xl bg-neutral-200 text-black text-xs font-extrabold hover:bg-neutral-300 transition">عرض حجوزاتي</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUBLISH LIVE LINK GUIDE MODAL -->
+    <div id="publishGuideModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-2xl bg-brand-card border border-brand-border p-5 space-y-4 text-right">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+                <h3 class="text-sm font-black text-white flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span>نشر التطبيق كرابط عام (Live Link)</span>
+                </h3>
+                <button type="button" onclick="closePublishGuideModal()" class="text-neutral-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-neutral-300 leading-relaxed">
+                <div class="p-3 rounded-xl bg-[#0a0a0a] border border-brand-border">
+                    <p class="font-extrabold text-white mb-1">1. Netlify Drop (الأسرع مجاناً):</p>
+                    <p class="text-[11px] text-neutral-400">احفظ الملف باسم <span dir="ltr" class="text-white">index.html</span> ثم اسحبه وأفلته على موقع Netlify Drop لتحصل فوراً على رابط <span dir="ltr" class="text-emerald-400">https://...netlify.app</span> تشاركه مع العملاء.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0a0a0a] border border-brand-border">
+                    <p class="font-extrabold text-white mb-1">2. GitHub Pages أو Vercel:</p>
+                    <p class="text-[11px] text-neutral-400">ارفع الملف <span dir="ltr" class="text-white">index.html</span> إلى مستودع على GitHub وفعّل GitHub Pages أو اربطه بـ Vercel للحصول على رابط دائم وسريع على الموبايل.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0a0a0a] border border-brand-border">
+                    <p class="font-extrabold text-white mb-1">3. فتح الرابط على الموبايل:</p>
+                    <p class="text-[11px] text-neutral-400">عند فتح الرابط في متصفح الهاتف العادي (Chrome أو Safari)، يعمل زر فتح واتساب للرقم <span dir="ltr" class="text-white">01094044076</span> ورسالة الحجز الجاهزة مباشرة دون قيود نافذة المعاينة.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="copySalonLink()" class="py-2.5 px-3 rounded-xl bg-white text-black text-xs font-extrabold flex items-center justify-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>نسخ الرابط الحالي</span>
+                </button>
+                <button type="button" onclick="closePublishGuideModal()" class="py-2.5 px-3 rounded-xl bg-brand-elevated border border-brand-border text-white text-xs font-bold">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF PREVIEW / PRINT / COPY REPORT MODAL -->
+    <div id="pdfPreviewModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="w-full max-w-lg max-h-[90vh] rounded-2xl bg-brand-card border border-brand-border flex flex-col overflow-hidden">
+            <div class="p-4 border-b border-brand-border flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-white">معاينة تقرير الحجوزات اليومي</h3>
+                <button type="button" onclick="closePdfPreviewModal()" class="text-neutral-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-3 bg-neutral-200">
+                <div id="printableArea" class="bg-white text-black rounded-xl p-4 shadow">
+                    <!-- Populated dynamically with report HTML -->
+                </div>
+            </div>
+            <div class="p-3 border-t border-brand-border bg-brand-card grid grid-cols-3 gap-2">
+                <button type="button" onclick="exportBookingsPDF()" class="py-2.5 px-2 rounded-xl bg-white text-black text-xs font-extrabold flex items-center justify-center gap-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>تنزيل PDF</span>
+                </button>
+                <button type="button" onclick="window.print()" class="py-2.5 px-2 rounded-xl bg-brand-elevated border border-brand-border text-white text-xs font-bold flex items-center justify-center gap-1">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span>طباعة / حفظ</span>
+                </button>
+                <button type="button" onclick="copyReportAsText()" class="py-2.5 px-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>نسخ التقرير</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM CLEAR ALL BOOKINGS MODAL -->
+    <div id="clearBookingsModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-xs rounded-2xl bg-brand-card border border-brand-border p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-red-500/15 text-red-400 mx-auto flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 id="clearModalTitle" class="text-base font-extrabold text-white">مسح جميع الحجوزات؟</h3>
+                <p id="clearModalDesc" class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                    هل أنت متأكد من مسح جميع حجوزات اليوم بعد تنزيل التقرير؟ سيتم تصفير السجل لبدء يوم جديد.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeClearConfirmModal()" class="py-2.5 rounded-xl bg-brand-elevated text-neutral-300 text-xs font-bold">إلغاء</button>
+                <button type="button" onclick="executeClearBookings()" class="py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold hover:bg-red-700">نعم، امسح الكل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WALK-IN QUICK BOOKING MODAL (Admin) -->
+    <div id="walkInModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-2xl bg-brand-card border border-brand-border p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-white">إضافة حجز سريع (عميل بالصالون)</h3>
+                <button type="button" onclick="closeWalkInModal()" class="text-neutral-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3">
+                <input type="text" id="walkInName" placeholder="اسم العميل" class="w-full bg-[#0a0a0a] border border-brand-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-white">
+                <input type="tel" id="walkInPhone" placeholder="رقم الهاتف (اختياري)" class="w-full bg-[#0a0a0a] border border-brand-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-white text-right" dir="ltr">
+
+                <div>
+                    <label class="text-[11px] text-neutral-400 block mb-1">الحلاق</label>
+                    <select id="walkInBarberSelect" onchange="updateWalkInTimeOptions()" class="w-full bg-[#0a0a0a] border border-brand-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none">
+                        <!-- Dynamic -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[11px] text-neutral-400 block mb-1">الخدمة</label>
+                    <select id="walkInServiceSelect" onchange="updateWalkInTimeOptions()" class="w-full bg-[#0a0a0a] border border-brand-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none">
+                        <!-- Dynamic -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[11px] text-neutral-400 block mb-1">الموعد المتاح اليوم</label>
+                    <select id="walkInTimeSelect" class="w-full bg-[#0a0a0a] border border-brand-border rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none">
+                        <!-- Dynamic -->
+                    </select>
+                </div>
+            </div>
+            <button type="button" onclick="saveWalkInBooking()" class="w-full py-3 rounded-xl bg-white text-black text-xs font-extrabold">حفظ الحجز</button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastNotification" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-white text-black text-xs font-extrabold shadow-2xl flex items-center gap-2 transition-all">
+        <i data-lucide="info" class="w-4 h-4"></i>
+        <span id="toastMessage">تم الحفظ</span>
+    </div>
+
+    <!-- HIDDEN OFF-SCREEN CONTAINER FOR CLEAN ARABIC PDF GENERATION -->
+    <div id="pdfRenderWrapper" style="position: fixed; left: -9999px; top: 0; width: 794px; background: #ffffff; color: #000000; direction: rtl; font-family: 'Cairo', 'Tajawal', sans-serif; z-index: -1;">
+        <div id="pdfReportContent" style="padding: 32px; background: #ffffff; color: #000000;"></div>
+    </div>
+
+    <script>
+        // ==================== BARBERS DATA ====================
+        const BARBERS = [
+            { id: 'b1', name: 'فهد خالد', role: 'Founder & Master', initial: 'ف' },
+            { id: 'b2', name: 'عبد الرحمن', role: 'Senior Barber', initial: 'ع' },
+            { id: 'b3', name: 'محمد هاني', role: 'Senior Barber', initial: 'م' },
+            { id: 'b4', name: 'يوسف', role: 'Barber Stylist', initial: 'ي' }
+        ];
+
+        // ==================== EXACT MENU, PRICES & DURATIONS ====================
+        const MENU_VERSION = 'v5_fahd_khaled_complete';
+        const ADMIN_PIN_CODE = '9999';
+        const DEFAULT_SALON_PHONE = '01094044076';
+
+        const DEFAULT_SERVICES = [
+            // قص وتصفيف وباقات
+            { id: 's1', name: 'قص شعر', category: 'قص وتصفيف وباقات', price: 100, duration: 25, startsFrom: false },
+            { id: 's2', name: 'قص دقن', category: 'قص وتصفيف وباقات', price: 80, duration: 20, startsFrom: false },
+            { id: 's3', name: 'استشوار', category: 'قص وتصفيف وباقات', price: 80, duration: 20, startsFrom: false },
+            { id: 's4', name: 'قص شعر + دقن', category: 'قص وتصفيف وباقات', price: 150, duration: 40, startsFrom: false },
+            { id: 's5', name: 'قص شعر + قص دقن + استشوار', category: 'قص وتصفيف وباقات', price: 200, duration: 55, startsFrom: false },
+            { id: 's6', name: 'حلاقة طفل', category: 'قص وتصفيف وباقات', price: 100, duration: 30, startsFrom: false },
+
+            // فرد وصبغة وعناية
+            { id: 's7', name: 'فرد عادي', category: 'فرد وصبغة وعناية', price: 100, duration: 45, startsFrom: false },
+            { id: 's8', name: 'فرد بروتين', category: 'فرد وصبغة وعناية', price: 500, duration: 90, startsFrom: true },
+            { id: 's9', name: 'جلسة حمام زيت', category: 'فرد وصبغة وعناية', price: 100, duration: 30, startsFrom: false },
+            { id: 's10', name: 'صبغة شعر', category: 'فرد وصبغة وعناية', price: 100, duration: 45, startsFrom: false },
+            { id: 's11', name: 'صبغة دقن', category: 'فرد وصبغة وعناية', price: 50, duration: 25, startsFrom: false },
+            { id: 's12', name: 'صبغة ابيض او سيلفر', category: 'فرد وصبغة وعناية', price: 350, duration: 60, startsFrom: false },
+
+            // جلسات البشرة والعريس
+            { id: 's13', name: 'جلسة بشرة 1', category: 'جلسات البشرة والعريس', price: 150, duration: 45, startsFrom: false },
+            { id: 's14', name: 'جلسة بشرة 2', category: 'جلسات البشرة والعريس', price: 250, duration: 60, startsFrom: false },
+            { id: 's15', name: 'جلسة بشرة 3', category: 'جلسات البشرة والعريس', price: 400, duration: 75, startsFrom: false },
+            { id: 's16', name: 'باقة العريس vip', category: 'جلسات البشرة والعريس', price: 1000, duration: 120, startsFrom: true }
+        ];
+
+        // Operating hours: 12:00 PM (0 mins offset from noon) to 2:00 AM next day (840 mins offset = 14 hours)
+        const OPEN_OFFSET_MINS = 0;
+        const CLOSE_OFFSET_MINS = 840;
+
+        function getTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        const TODAY_ISO = getTodayISO();
+
+        const DEFAULT_BOOKINGS = [
+            {
+                id: 'BK-101',
+                barberId: 'b1',
+                barberName: 'فهد خالد',
+                clientName: 'أحمد محمود',
+                clientPhone: '01012345678',
+                date: TODAY_ISO,
+                startMins: 360, // 6:00 PM
+                durationMins: 40,
+                services: ['قص شعر + دقن'],
+                totalPrice: 150,
+                hasStartsFrom: false,
+                status: 'confirmed',
+                notes: 'تدريج خفيف'
+            },
+            {
+                id: 'BK-102',
+                barberId: 'b2',
+                barberName: 'عبد الرحمن',
+                clientName: 'كريم طارق',
+                clientPhone: '01198765432',
+                date: TODAY_ISO,
+                startMins: 480, // 8:00 PM
+                durationMins: 75,
+                services: ['جلسة بشرة 3'],
+                totalPrice: 400,
+                hasStartsFrom: false,
+                status: 'confirmed',
+                notes: ''
+            }
+        ];
+
+        if (localStorage.getItem('fk_menu_version') !== MENU_VERSION) {
+            localStorage.setItem('fk_services', JSON.stringify(DEFAULT_SERVICES));
+            localStorage.setItem('fk_bookings', JSON.stringify(DEFAULT_BOOKINGS));
+            localStorage.setItem('fk_salon_phone', DEFAULT_SALON_PHONE);
+            localStorage.setItem('fk_menu_version', MENU_VERSION);
+        }
+
+        let services = JSON.parse(localStorage.getItem('fk_services')) || DEFAULT_SERVICES;
+        let bookings = JSON.parse(localStorage.getItem('fk_bookings')) || [];
+        let salonPhone = localStorage.getItem('fk_salon_phone') || DEFAULT_SALON_PHONE;
+
+        let selectedServiceIds = [];
+        let activeCategory = 'الكل';
+        let selectedBarberId = 'b1';
+        let selectedStartMins = null;
+        let isAdminMode = false;
+        let adminBarberFilter = 'all';
+        let lastCreatedBookingText = '';
+
+        // ==================== WHATSAPP HELPERS ====================
+        function getIntlWhatsAppNumber(rawPhone) {
+            let digits = (rawPhone || DEFAULT_SALON_PHONE).replace(/\D/g, '');
+            if (digits.startsWith('01') && digits.length === 11) {
+                return '2' + digits;
+            }
+            if (digits.startsWith('20')) {
+                return digits;
+            }
+            return '201094044076';
+        }
+
+        function buildBookingWhatsAppText(booking) {
+            const endMins = Number(booking.startMins) + Number(booking.durationMins);
+            const priceStr = `${booking.hasStartsFrom ? 'يبدأ من ' : ''}${booking.totalPrice} ج`;
+
+            return [
+                `✂️ حجز جديد - FAHD KHALED BARBERSHOP`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `🆔 كود الحجز: ${booking.id}`,
+                `👤 اسم العميل: ${booking.clientName}`,
+                `📱 هاتف العميل: ${booking.clientPhone}`,
+                `💈 الحلاق: ${booking.barberName}`,
+                `📅 التاريخ: ${booking.date}`,
+                `⏰ الموعد: من ${formatOffsetToTime(booking.startMins)} إلى ${formatOffsetToTime(endMins)}`,
+                `⏳ المدة: ${formatDurationArabic(booking.durationMins)}`,
+                `✨ الخدمات: ${booking.services.join(' + ')}`,
+                `💰 الإجمالي: ${priceStr}`,
+                booking.notes ? `📝 ملاحظات: ${booking.notes}` : null,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `تم الحجز عبر تطبيق صالون فهد خالد`
+            ].filter(Boolean).join('\n');
+        }
+
+        function buildBookingWhatsAppURL(booking) {
+            const intlPhone = getIntlWhatsAppNumber(salonPhone);
+            const text = buildBookingWhatsAppText(booking);
+            return `https://wa.me/${intlPhone}?text=${encodeURIComponent(text)}`;
+        }
+
+        function buildBookingWhatsAppApiURL(booking) {
+            const intlPhone = getIntlWhatsAppNumber(salonPhone);
+            const text = buildBookingWhatsAppText(booking);
+            return `https://api.whatsapp.com/send?phone=${intlPhone}&text=${encodeURIComponent(text)}`;
+        }
+
+        function triggerDirectAnchorClick(url) {
+            try {
+                const anchor = document.createElement('a');
+                anchor.href = url;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                anchor.style.display = 'none';
+                document.body.appendChild(anchor);
+                anchor.click();
+                document.body.removeChild(anchor);
+            } catch (err) {
+                window.open(url, '_blank');
+            }
+        }
+
+        function syncSalonPhoneUI() {
+            const intlPhone = getIntlWhatsAppNumber(salonPhone);
+            const waBaseUrl = `https://wa.me/${intlPhone}`;
+
+            const headerWa = document.getElementById('headerWhatsappLink');
+            if (headerWa) headerWa.href = waBaseUrl;
+
+            const bannerWa = document.getElementById('bannerWhatsappLink');
+            if (bannerWa) bannerWa.href = waBaseUrl;
+
+            const bannerPhoneText = document.getElementById('bannerPhoneText');
+            if (bannerPhoneText) bannerPhoneText.textContent = salonPhone;
+
+            const confirmNotePhone = document.getElementById('confirmNotePhone');
+            if (confirmNotePhone) confirmNotePhone.textContent = salonPhone;
+
+            const infoPhoneDisplay = document.getElementById('infoSalonPhoneDisplay');
+            if (infoPhoneDisplay) infoPhoneDisplay.textContent = salonPhone;
+
+            const directCallBtn = document.getElementById('directCallBtn');
+            if (directCallBtn) directCallBtn.href = `tel:${salonPhone}`;
+
+            const infoWaBtn = document.getElementById('infoWhatsappBtn');
+            if (infoWaBtn) infoWaBtn.href = waBaseUrl;
+
+            const adminWaInput = document.getElementById('adminWhatsappInput');
+            if (adminWaInput) adminWaInput.value = salonPhone;
+        }
+
+        // ==================== TIME & DURATION HELPERS ====================
+        function formatOffsetToTime(offsetMins) {
+            const totalMinutesFromMidnight = (12 * 60 + offsetMins) % (24 * 60);
+            let hours24 = Math.floor(totalMinutesFromMidnight / 60);
+            const mins = totalMinutesFromMidnight % 60;
+            const period = hours24 >= 12 ? 'م' : 'ص';
+            let hours12 = hours24 % 12;
+            if (hours12 === 0) hours12 = 12;
+            const minsStr = mins < 10 ? '0' + mins : mins;
+            return `${hours12}:${minsStr} ${period}`;
+        }
+
+        function formatDurationArabic(mins) {
+            if (!mins || mins <= 0) return '0 د';
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            if (h === 0) return `${m} د`;
+            if (m === 0) return h === 1 ? '1 س' : `${h} س`;
+            return `${h} س و ${m} د`;
+        }
+
+        function formatPriceLabel(service) {
+            return service.startsFrom ? `يبدأ من ${service.price} ج` : `${service.price} ج`;
+        }
+
+        function getSelectedTotals() {
+            const selectedObjs = services.filter(s => selectedServiceIds.includes(s.id));
+            const totalPrice = selectedObjs.reduce((sum, s) => sum + Number(s.price), 0);
+            const totalDuration = selectedObjs.reduce((sum, s) => sum + Number(s.duration), 0);
+            const hasStartsFrom = selectedObjs.some(s => s.startsFrom);
+            return { selectedObjs, totalPrice, totalDuration, hasStartsFrom };
+        }
+
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            syncSalonPhoneUI();
+
+            const dateInput = document.getElementById('bookingDateInput');
+            dateInput.value = TODAY_ISO;
+            dateInput.min = TODAY_ISO;
+            dateInput.addEventListener('change', () => {
+                selectedStartMins = null;
+                renderTimeSlots();
+            });
+
+            renderCategories();
+            renderServices();
+            renderBarbersSelection();
+            renderTimeSlots();
+            renderMyBookings();
+            updateMyBookingsBadge();
+        });
+
+        function saveData() {
+            localStorage.setItem('fk_services', JSON.stringify(services));
+            localStorage.setItem('fk_bookings', JSON.stringify(bookings));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ==================== NAVIGATION & TABS ====================
+        function switchTab(tabName) {
+            const tabs = ['services', 'book', 'mybookings', 'info'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${t}`);
+                navBtn.classList.remove('text-white');
+                navBtn.classList.add('text-neutral-500');
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            activeNav.classList.remove('text-neutral-500');
+            activeNav.classList.add('text-white');
+
+            const floatingCart = document.getElementById('floatingCartBar');
+            if (tabName === 'services' && selectedServiceIds.length > 0) {
+                floatingCart.classList.remove('hidden');
+            } else {
+                floatingCart.classList.add('hidden');
+            }
+
+            if (tabName === 'book') {
+                updateBookingSummary();
+                renderBarbersSelection();
+                renderTimeSlots();
+            } else if (tabName === 'mybookings') {
+                renderMyBookings();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== CLIENT: MENU & CATEGORIES ====================
+        function renderCategories() {
+            const categories = ['الكل', ...new Set(services.map(s => s.category))];
+            const container = document.getElementById('categoryPills');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button type="button" onclick="selectCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+                        isActive
+                        ? 'bg-white text-black'
+                        : 'bg-brand-card text-neutral-400 border border-brand-border hover:text-white'
+                    }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderServices();
+        }
+
+        function renderServices() {
+            const container = document.getElementById('servicesListContainer');
+            const filtered = activeCategory === 'الكل'
+                ? services
+                : services.filter(s => s.category === activeCategory);
+
+            container.innerHTML = filtered.map(service => {
+                const isSelected = selectedServiceIds.includes(service.id);
+                return `
+                    <div onclick="toggleServiceSelection('${service.id}')" class="rounded-2xl p-4 border transition cursor-pointer flex items-center justify-between gap-3 ${
+                        isSelected
+                        ? 'bg-brand-elevated border-white'
+                        : 'bg-brand-card border-brand-border hover:border-neutral-700'
+                    }">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-sm font-extrabold text-white">${service.name}</h3>
+                                <span class="text-[10px] px-2 py-0.5 rounded-md bg-[#0a0a0a]/70 border border-brand-border text-neutral-400">${service.category}</span>
+                            </div>
+                            <div class="flex items-center gap-3 mt-2.5">
+                                <span class="text-sm font-black text-white">${formatPriceLabel(service)}</span>
+                                <span class="text-[11px] text-neutral-300 bg-white/5 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3 h-3 text-neutral-400"></i>
+                                    ${formatDurationArabic(service.duration)}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition ${
+                            isSelected ? 'bg-white text-black' : 'bg-[#0a0a0a] border border-brand-border text-neutral-400'
+                        }">
+                            <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+            updateFloatingCart();
+        }
+
+        function toggleServiceSelection(id) {
+            if (selectedServiceIds.includes(id)) {
+                selectedServiceIds = selectedServiceIds.filter(item => item !== id);
+            } else {
+                selectedServiceIds.push(id);
+            }
+            selectedStartMins = null;
+            renderServices();
+        }
+
+        function updateFloatingCart() {
+            const bar = document.getElementById('floatingCartBar');
+            if (selectedServiceIds.length === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+            const { selectedObjs, totalPrice, totalDuration, hasStartsFrom } = getSelectedTotals();
+
+            document.getElementById('cartCountBadge').textContent = selectedObjs.length;
+            document.getElementById('cartDurationText').innerHTML = `<i data-lucide="clock" class="w-3 h-3"></i> ${formatDurationArabic(totalDuration)}`;
+            document.getElementById('cartTotalText').textContent = `${hasStartsFrom ? 'يبدأ من ' : ''}${totalPrice} ج`;
+
+            lucide.createIcons();
+            if (!document.getElementById('tab-services').classList.contains('hidden')) {
+                bar.classList.remove('hidden');
+            }
+        }
+
+        // ==================== CLIENT: BARBER & SMART DURATION SLOTS ====================
+        function renderBarbersSelection() {
+            const grid = document.getElementById('barbersGrid');
+            grid.innerHTML = BARBERS.map(barber => {
+                const isSelected = selectedBarberId === barber.id;
+                return `
+                    <div onclick="selectBarber('${barber.id}')" class="rounded-2xl p-3.5 border cursor-pointer transition flex items-center gap-3 ${
+                        isSelected
+                        ? 'bg-white text-black border-white shadow-md'
+                        : 'bg-brand-card text-white border-brand-border hover:border-neutral-600'
+                    }">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm shrink-0 ${
+                            isSelected ? 'bg-black text-white' : 'bg-brand-elevated text-white border border-brand-border'
+                        }">
+                            ${barber.initial}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="text-xs font-extrabold truncate">${barber.name}</h4>
+                            <p class="text-[10px] truncate ${isSelected ? 'text-neutral-600 font-semibold' : 'text-neutral-400'}">${barber.role}</p>
+                        </div>
+                        ${isSelected ? `<i data-lucide="check-circle-2" class="w-4 h-4 text-black shrink-0"></i>` : ''}
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function selectBarber(barberId) {
+            selectedBarberId = barberId;
+            selectedStartMins = null;
+            renderBarbersSelection();
+            renderTimeSlots();
+        }
+
+        function updateBookingSummary() {
+            const summaryContainer = document.getElementById('bookingSummaryItems');
+            const { selectedObjs, totalPrice, totalDuration, hasStartsFrom } = getSelectedTotals();
+
+            if (selectedObjs.length === 0) {
+                summaryContainer.innerHTML = `<p class="text-xs text-amber-400">لم تقم باختيار أي خدمة بعد. اختر خدمة من المنيو أولاً.</p>`;
+                document.getElementById('bookingTotalPrice').textContent = '0 ج';
+                document.getElementById('bookingTotalDurationText').textContent = '0 د';
+                return;
+            }
+
+            summaryContainer.innerHTML = selectedObjs.map(s => `
+                <div class="flex items-center justify-between text-xs">
+                    <div>
+                        <span class="text-neutral-200 font-bold">${s.name}</span>
+                        <span class="text-[10px] text-neutral-500 mr-1.5">(${formatDurationArabic(s.duration)})</span>
+                    </div>
+                    <span class="font-extrabold text-white">${formatPriceLabel(s)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('bookingTotalPrice').textContent = `${hasStartsFrom ? 'يبدأ من ' : ''}${totalPrice} ج`;
+            document.getElementById('bookingTotalDurationText').textContent = formatDurationArabic(totalDuration);
+        }
+
+        function isSlotAvailable(barberId, date, startMins, durationMins) {
+            const reqDuration = durationMins > 0 ? durationMins : 25;
+            const endMins = startMins + reqDuration;
+
+            if (endMins > CLOSE_OFFSET_MINS) return false;
+
+            const barberBookings = bookings.filter(
+                b => b.barberId === barberId && b.date === date && b.status !== 'cancelled'
+            );
+
+            for (const b of barberBookings) {
+                const bStart = Number(b.startMins);
+                const bEnd = bStart + Number(b.durationMins);
+                if (startMins < bEnd && endMins > bStart) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function renderTimeSlots() {
+            const grid = document.getElementById('timeSlotsGrid');
+            const chosenDate = document.getElementById('bookingDateInput').value;
+            const { totalDuration } = getSelectedTotals();
+            const effectiveDuration = totalDuration > 0 ? totalDuration : 25;
+
+            const previewBox = document.getElementById('selectedSlotPreviewBox');
+            if (selectedStartMins !== null && isSlotAvailable(selectedBarberId, chosenDate, selectedStartMins, effectiveDuration)) {
+                previewBox.classList.remove('hidden');
+                const endMins = selectedStartMins + effectiveDuration;
+                document.getElementById('selectedSlotRangeText').textContent =
+                    `من ${formatOffsetToTime(selectedStartMins)} إلى ${formatOffsetToTime(endMins)} (${formatDurationArabic(effectiveDuration)})`;
+            } else {
+                selectedStartMins = null;
+                previewBox.classList.add('hidden');
+            }
+
+            let slotsHtml = '';
+            for (let m = OPEN_OFFSET_MINS; m < CLOSE_OFFSET_MINS; m += 20) {
+                const available = isSlotAvailable(selectedBarberId, chosenDate, m, effectiveDuration);
+                const isSelected = selectedStartMins === m && available;
+                const timeLabel = formatOffsetToTime(m);
+
+                if (!available) {
+                    slotsHtml += `
+                        <button type="button" disabled class="py-2.5 px-1 rounded-xl bg-neutral-900/40 border border-neutral-900 text-neutral-600 text-[11px] font-semibold line-through cursor-not-allowed">
+                            ${timeLabel}
+                        </button>
+                    `;
+                } else {
+                    slotsHtml += `
+                        <button type="button" onclick="selectTimeSlot(${m})" class="py-2.5 px-1 rounded-xl text-xs font-bold border transition ${
+                            isSelected
+                            ? 'bg-white text-black border-white shadow-sm'
+                            : 'bg-brand-card text-neutral-200 border-brand-border hover:border-neutral-500'
+                        }">
+                            ${timeLabel}
+                        </button>
+                    `;
+                }
+            }
+            grid.innerHTML = slotsHtml;
+        }
+
+        function selectTimeSlot(startMins) {
+            selectedStartMins = startMins;
+            renderTimeSlots();
+        }
+
+        function submitBooking() {
+            if (selectedServiceIds.length === 0) {
+                showToast('يرجى اختيار خدمة واحدة على الأقل من المنيو');
+                switchTab('services');
+                return;
+            }
+            const date = document.getElementById('bookingDateInput').value;
+            const name = document.getElementById('clientNameInput').value.trim();
+            const phone = document.getElementById('clientPhoneInput').value.trim();
+            const notes = document.getElementById('clientNotesInput').value.trim();
+
+            if (!selectedBarberId) {
+                showToast('يرجى اختيار الحلاق');
+                return;
+            }
+            if (!date || selectedStartMins === null) {
+                showToast('يرجى اختيار التاريخ وموعد البداية المتاح');
+                return;
+            }
+            if (!name || !phone) {
+                showToast('يرجى إدخال الاسم ورقم الموبايل');
+                return;
+            }
+
+            const { selectedObjs, totalPrice, totalDuration, hasStartsFrom } = getSelectedTotals();
+            const barberObj = BARBERS.find(b => b.id === selectedBarberId);
+
+            if (!isSlotAvailable(selectedBarberId, date, selectedStartMins, totalDuration)) {
+                showToast('عذراً، هذا الموعد غير متاح للمدة المطلوبة. اختر موعداً آخر');
+                renderTimeSlots();
+                return;
+            }
+
+            const endMins = selectedStartMins + totalDuration;
+
+            const newBooking = {
+                id: 'BK-' + Math.floor(100 + Math.random() * 900),
+                barberId: barberObj.id,
+                barberName: barberObj.name,
+                clientName: name,
+                clientPhone: phone,
+                date: date,
+                startMins: selectedStartMins,
+                durationMins: totalDuration,
+                services: selectedObjs.map(s => s.name),
+                totalPrice,
+                hasStartsFrom,
+                status: 'confirmed',
+                notes
+            };
+
+            bookings.unshift(newBooking);
+            saveData();
+            updateMyBookingsBadge();
+
+            lastCreatedBookingText = buildBookingWhatsAppText(newBooking);
+            const waUrl = buildBookingWhatsAppURL(newBooking);
+            const waApiUrl = buildBookingWhatsAppApiURL(newBooking);
+
+            document.getElementById('ticketDetails').innerHTML = `
+                <div class="flex justify-between"><span class="text-neutral-500">كود الحجز:</span><span class="font-black">${newBooking.id}</span></div>
+                <div class="flex justify-between"><span class="text-neutral-500">الحلاق:</span><span class="font-black">${newBooking.barberName}</span></div>
+                <div class="flex justify-between"><span class="text-neutral-500">العميل:</span><span class="font-bold">${newBooking.clientName}</span></div>
+                <div class="flex justify-between"><span class="text-neutral-500">التاريخ:</span><span class="font-bold">${newBooking.date}</span></div>
+                <div class="flex justify-between"><span class="text-neutral-500">الموعد والمدة:</span><span class="font-bold">من ${formatOffsetToTime(newBooking.startMins)} إلى ${formatOffsetToTime(endMins)} (${formatDurationArabic(newBooking.durationMins)})</span></div>
+                <div class="border-t border-neutral-200 pt-2">
+                    <span class="text-neutral-500 block mb-1">الخدمات المختارة:</span>
+                    <p class="font-bold text-black">${newBooking.services.join(' + ')}</p>
+                </div>
+                <div class="flex justify-between border-t border-neutral-200 pt-2 text-sm">
+                    <span class="font-bold">الإجمالي:</span>
+                    <span class="font-black">${newBooking.hasStartsFrom ? 'يبدأ من ' : ''}${newBooking.totalPrice} ج</span>
+                </div>
+            `;
+            document.getElementById('ticketMessagePreview').textContent = lastCreatedBookingText;
+            document.getElementById('ticketWhatsappBtn').href = waUrl;
+            document.getElementById('ticketWhatsappApiBtn').href = waApiUrl;
+            document.getElementById('ticketModal').classList.remove('hidden');
+            lucide.createIcons();
+
+            selectedServiceIds = [];
+            selectedStartMins = null;
+            document.getElementById('clientNotesInput').value = '';
+            renderServices();
+        }
+
+        function copyLastBookingText() {
+            if (!lastCreatedBookingText) return;
+            const temp = document.createElement('textarea');
+            temp.value = lastCreatedBookingText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ تفاصيل الحجز بنجاح');
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticketModal').classList.add('hidden');
+            switchTab('mybookings');
+        }
+
+        // ==================== CLIENT: MY BOOKINGS ====================
+        function renderMyBookings() {
+            const container = document.getElementById('myBookingsList');
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl bg-brand-card border border-brand-border p-8 text-center">
+                        <p class="text-sm font-bold text-neutral-300">لا توجد حجوزات مسجلة حالياً</p>
+                        <button type="button" onclick="switchTab('services')" class="mt-4 px-5 py-2.5 rounded-xl bg-white text-black text-xs font-extrabold">احجز موعدك الآن</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookings.map(b => {
+                const statusMap = {
+                    confirmed: { label: 'مؤكد', cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' },
+                    completed: { label: 'مكتمل', cls: 'bg-white/10 text-white border-white/20' },
+                    cancelled: { label: 'ملغي', cls: 'bg-red-500/15 text-red-400 border-red-500/30' }
+                };
+                const st = statusMap[b.status] || statusMap.confirmed;
+                const endMins = Number(b.startMins) + Number(b.durationMins);
+                const waUrl = buildBookingWhatsAppURL(b);
+
+                return `
+                    <div class="rounded-2xl bg-brand-card border border-brand-border p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-neutral-400">#${b.id}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-white/10 text-white text-[11px] font-bold">الحلاق: ${b.barberName}</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.cls}">${st.label}</span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-white">${b.services.join(' + ')}</h3>
+                            <p class="text-xs text-neutral-400 mt-1.5 flex items-center gap-2 flex-wrap">
+                                <span><i data-lucide="calendar" class="w-3.5 h-3.5 inline ml-1"></i>${b.date}</span>
+                                <span>•</span>
+                                <span><i data-lucide="clock" class="w-3.5 h-3.5 inline ml-1"></i>من ${formatOffsetToTime(b.startMins)} إلى ${formatOffsetToTime(endMins)} (${formatDurationArabic(b.durationMins)})</span>
+                            </p>
+                        </div>
+                        <div class="border-t border-brand-border pt-2.5 flex items-center justify-between gap-2">
+                            <span class="text-sm font-black text-white">${b.hasStartsFrom ? 'يبدأ من ' : ''}${b.totalPrice} ج</span>
+                            <div class="flex items-center gap-3">
+                                ${b.status === 'confirmed' ? `
+                                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1">
+                                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                        <span>إرسال واتساب</span>
+                                    </a>
+                                    <button type="button" onclick="cancelClientBooking('${b.id}')" class="text-xs text-red-400 hover:text-red-300 font-bold">إلغاء</button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function cancelClientBooking(id) {
+            const idx = bookings.findIndex(b => b.id === id);
+            if (idx !== -1) {
+                bookings[idx].status = 'cancelled';
+                saveData();
+                renderMyBookings();
+                updateMyBookingsBadge();
+                showToast('تم إلغاء الموعد');
+            }
+        }
+
+        function updateMyBookingsBadge() {
+            const activeCount = bookings.filter(b => b.status === 'confirmed').length;
+            const badge = document.getElementById('myBookingsBadge');
+            if (activeCount > 0) badge.classList.remove('hidden');
+            else badge.classList.add('hidden');
+        }
+
+        function copySalonLink() {
+            const currentUrl = (window.location && window.location.href && window.location.href.startsWith('http'))
+                ? window.location.href
+                : `FAHD KHALED BARBERSHOP - واتساب الصالون: ${salonPhone}`;
+            const tempInput = document.createElement('input');
+            tempInput.value = currentUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ الرابط بنجاح');
+        }
+
+        function openPublishGuideModal() {
+            document.getElementById('publishGuideModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closePublishGuideModal() {
+            document.getElementById('publishGuideModal').classList.add('hidden');
+        }
+
+        // ==================== ADMIN MODE & DASHBOARD (PIN: 9999) ====================
+        function handleModeToggle() {
+            if (isAdminMode) {
+                isAdminMode = false;
+                document.getElementById('adminView').classList.add('hidden');
+                document.getElementById('clientView').classList.remove('hidden');
+                document.getElementById('modeToggleLabel').textContent = 'الإدارة';
+                renderServices();
+            } else {
+                document.getElementById('adminPinInput').value = '';
+                document.getElementById('pinModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+            }
+        }
+
+        function closePinModal() {
+            document.getElementById('pinModal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === ADMIN_PIN_CODE) {
+                closePinModal();
+                isAdminMode = true;
+                document.getElementById('clientView').classList.add('hidden');
+                document.getElementById('adminView').classList.remove('hidden');
+                document.getElementById('modeToggleLabel').textContent = 'واجهة العميل';
+                document.getElementById('adminDateFilter').value = TODAY_ISO;
+                syncSalonPhoneUI();
+                refreshAdminDashboard();
+                showToast('مرحباً بك في لوحة الإدارة');
+            } else {
+                showToast('الرمز السري غير صحيح');
+                document.getElementById('adminPinInput').value = '';
+            }
+        }
+
+        function switchAdminTab(tab) {
+            const subTabs = ['appointments', 'manageServices', 'settings'];
+            subTabs.forEach(t => {
+                document.getElementById(`adminSection-${t}`).classList.add('hidden');
+                document.getElementById(`adminSubTab-${t}`).className = 'py-2 rounded-lg text-neutral-400 text-[11px] font-bold transition';
+            });
+
+            document.getElementById(`adminSection-${tab}`).classList.remove('hidden');
+            document.getElementById(`adminSubTab-${tab}`).className = 'py-2 rounded-lg bg-white text-black text-[11px] font-extrabold transition';
+
+            if (tab === 'manageServices') renderAdminServices();
+            else if (tab === 'appointments') renderAdminAppointments();
+        }
+
+        function saveSalonWhatsappSetting() {
+            const newPhone = document.getElementById('adminWhatsappInput').value.trim();
+            if (!newPhone || newPhone.replace(/\D/g, '').length < 10) {
+                showToast('يرجى إدخال رقم واتساب صحيح');
+                return;
+            }
+            salonPhone = newPhone;
+            localStorage.setItem('fk_salon_phone', salonPhone);
+            syncSalonPhoneUI();
+            showToast('تم حفظ رقم واتساب الصالون بنجاح');
+        }
+
+        function refreshAdminDashboard() {
+            const todayBookings = bookings.filter(b => b.date === TODAY_ISO && b.status !== 'cancelled');
+            const pendingBookings = bookings.filter(b => b.status === 'confirmed');
+            const todayRevenue = todayBookings.reduce((sum, b) => sum + Number(b.totalPrice), 0);
+
+            document.getElementById('statTodayCount').textContent = todayBookings.length;
+            document.getElementById('statPendingCount').textContent = pendingBookings.length;
+            document.getElementById('statTodayRevenue').textContent = `${todayRevenue} ج`;
+
+            renderAdminBarberPills();
+            renderAdminAppointments();
+            renderAdminServices();
+        }
+
+        function renderAdminBarberPills() {
+            const container = document.getElementById('adminBarberFilterPills');
+            const items = [{ id: 'all', name: 'كل الحلاقين' }, ...BARBERS];
+            container.innerHTML = items.map(b => {
+                const active = adminBarberFilter === b.id;
+                return `
+                    <button type="button" onclick="setAdminBarberFilter('${b.id}')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+                        active ? 'bg-white text-black' : 'bg-brand-card text-neutral-400 border border-brand-border hover:text-white'
+                    }">
+                        ${b.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setAdminBarberFilter(barberId) {
+            adminBarberFilter = barberId;
+            renderAdminBarberPills();
+            renderAdminAppointments();
+        }
+
+        function renderAdminAppointments() {
+            const statusFilter = document.getElementById('adminFilterStatus').value;
+            const dateFilter = document.getElementById('adminDateFilter').value;
+            const list = document.getElementById('adminAppointmentsList');
+
+            let filtered = bookings;
+            if (adminBarberFilter !== 'all') {
+                filtered = filtered.filter(b => b.barberId === adminBarberFilter);
+            }
+            if (dateFilter) {
+                filtered = filtered.filter(b => b.date === dateFilter);
+            }
+            if (statusFilter !== 'all') {
+                filtered = filtered.filter(b => b.status === statusFilter);
+            }
+
+            filtered = [...filtered].sort((a, b) => Number(a.startMins) - Number(b.startMins));
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<p class="text-center text-xs text-neutral-500 py-8">لا توجد حجوزات مسجلة</p>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(b => {
+                const endMins = Number(b.startMins) + Number(b.durationMins);
+                return `
+                    <div class="rounded-2xl bg-brand-card border border-brand-border p-4 space-y-3">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h4 class="text-sm font-extrabold text-white">${b.clientName}</h4>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-white text-black font-extrabold">${b.barberName}</span>
+                                </div>
+                                <p class="text-xs text-neutral-400 mt-1" dir="ltr">${b.clientPhone}</p>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-sm font-black text-white block">${b.hasStartsFrom ? 'يبدأ من ' : ''}${b.totalPrice} ج</span>
+                                <span class="text-[11px] text-emerald-400 font-bold block">${formatOffsetToTime(b.startMins)} - ${formatOffsetToTime(endMins)}</span>
+                                <span class="text-[10px] text-neutral-500">${formatDurationArabic(b.durationMins)}</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-neutral-300 bg-[#0a0a0a]/60 p-2.5 rounded-xl border border-brand-border">
+                            ${b.services.join(' + ')}
+                            ${b.notes ? `<span class="block text-[11px] text-amber-400 mt-1">ملاحظة: ${b.notes}</span>` : ''}
+                        </p>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-xs font-bold ${
+                                b.status === 'completed' ? 'text-emerald-400' :
+                                b.status === 'cancelled' ? 'text-red-400' : 'text-amber-400'
+                            }">
+                                ${b.status === 'completed' ? '✓ تم التنفيذ' : b.status === 'cancelled' ? '✕ ملغي' : '● مؤكد'}
+                            </span>
+                            <div class="flex items-center gap-2">
+                                ${b.status === 'confirmed' ? `
+                                    <button type="button" onclick="updateBookingStatus('${b.id}', 'completed')" class="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-extrabold">إتمام</button>
+                                    <button type="button" onclick="updateBookingStatus('${b.id}', 'cancelled')" class="px-3 py-1.5 rounded-lg bg-brand-elevated text-red-400 text-xs font-bold">إلغاء</button>
+                                ` : ''}
+                                <button type="button" onclick="deleteSingleBooking('${b.id}')" class="p-1.5 rounded-lg bg-brand-elevated text-neutral-400 hover:text-red-400" title="حذف السجل">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function updateBookingStatus(id, newStatus) {
+            const idx = bookings.findIndex(b => b.id === id);
+            if (idx !== -1) {
+                bookings[idx].status = newStatus;
+                saveData();
+                refreshAdminDashboard();
+                showToast('تم تحديث حالة الحجز');
+            }
+        }
+
+        function deleteSingleBooking(id) {
+            bookings = bookings.filter(b => b.id !== id);
+            saveData();
+            refreshAdminDashboard();
+            updateMyBookingsBadge();
+            showToast('تم حذف الحجز');
+        }
+
+        // ==================== REPORT BUILDER, PDF EXPORT, PRINT & CLEAR ====================
+        function generateDailyReportHTML() {
+            const reportDate = document.getElementById('adminDateFilter').value || TODAY_ISO;
+            const activeBookings = bookings.filter(b => b.status !== 'cancelled');
+            const totalRevenue = activeBookings.reduce((sum, b) => sum + Number(b.totalPrice), 0);
+
+            const barberSummaryRows = BARBERS.map(barber => {
+                const bList = activeBookings.filter(b => b.barberId === barber.id);
+                const bRev = bList.reduce((sum, b) => sum + Number(b.totalPrice), 0);
+                return `
+                    <tr>
+                        <td style="padding: 8px 10px; border: 1px solid #d4d4d4; font-weight: 700;">${barber.name}</td>
+                        <td style="padding: 8px 10px; border: 1px solid #d4d4d4; text-align: center;">${bList.length}</td>
+                        <td style="padding: 8px 10px; border: 1px solid #d4d4d4; text-align: center; font-weight: 800;">${bRev} ج</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const sortedBookings = [...bookings].sort((a, b) => Number(a.startMins) - Number(b.startMins));
+            const bookingRowsHtml = sortedBookings.map((b, idx) => {
+                const endMins = Number(b.startMins) + Number(b.durationMins);
+                const statusArabic = b.status === 'completed' ? 'مكتمل' : b.status === 'cancelled' ? 'ملغي' : 'مؤكد';
+                return `
+                    <tr style="background: ${idx % 2 === 0 ? '#ffffff' : '#f9f9f9'};">
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px;">${b.id}</td>
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px; font-weight: 700;">${b.clientName}</td>
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px;" dir="ltr">${b.clientPhone}</td>
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px; font-weight: 700;">${b.barberName}</td>
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px;">${b.services.join(' + ')}</td>
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px;">${b.date}<br>${formatOffsetToTime(b.startMins)} - ${formatOffsetToTime(endMins)}</td>
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px; font-weight: 800;">${b.totalPrice} ج</td>
+                        <td style="padding: 6px; border: 1px solid #d4d4d4; font-size: 11px;">${statusArabic}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div style="direction: rtl; font-family: 'Cairo', 'Tajawal', sans-serif; color: #000000;">
+                    <div style="border-bottom: 3px solid #000000; padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h1 style="margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 1px;">FAHD KHALED BARBERSHOP</h1>
+                            <p style="margin: 4px 0 0 0; font-size: 12px; color: #404040; font-weight: 700;">تقرير الحجوزات والإيرادات اليومي</p>
+                        </div>
+                        <div style="text-align: left; font-size: 11px;">
+                            <p style="margin: 0; font-weight: 800;">التاريخ: ${reportDate}</p>
+                            <p style="margin: 4px 0 0 0; color: #404040;">واتساب الصالون: ${salonPhone}</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+                        <div style="flex: 1; border: 1.5px solid #000; border-radius: 8px; padding: 10px; text-align: center;">
+                            <div style="font-size: 10px; color: #525252;">الحجوزات الفعالة</div>
+                            <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">${activeBookings.length}</div>
+                        </div>
+                        <div style="flex: 1; border: 1.5px solid #000; border-radius: 8px; padding: 10px; text-align: center;">
+                            <div style="font-size: 10px; color: #525252;">إجمالي السجل</div>
+                            <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">${bookings.length}</div>
+                        </div>
+                        <div style="flex: 1; background: #000; color: #fff; border-radius: 8px; padding: 10px; text-align: center;">
+                            <div style="font-size: 10px; color: #d4d4d4;">إجمالي الإيراد</div>
+                            <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">${totalRevenue} ج</div>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 13px; font-weight: 800; margin: 0 0 8px 0;">ملخص أداء الحلاقين</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 11px;">
+                        <thead>
+                            <tr style="background: #171717; color: #ffffff;">
+                                <th style="padding: 7px 10px; border: 1px solid #171717; text-align: right;">اسم الحلاق</th>
+                                <th style="padding: 7px 10px; border: 1px solid #171717; text-align: center;">عدد العملاء</th>
+                                <th style="padding: 7px 10px; border: 1px solid #171717; text-align: center;">إجمالي الإيراد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${barberSummaryRows}
+                        </tbody>
+                    </table>
+
+                    <h3 style="font-size: 13px; font-weight: 800; margin: 0 0 8px 0;">سجل الحجوزات التفصيلي</h3>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
+                        <thead>
+                            <tr style="background: #171717; color: #ffffff;">
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">الكود</th>
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">العميل</th>
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">الهاتف</th>
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">الحلاق</th>
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">الخدمات</th>
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">الموعد</th>
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">المبلغ</th>
+                                <th style="padding: 6px; border: 1px solid #171717; text-align: right;">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bookingRowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function openPdfPreviewModal() {
+            if (bookings.length === 0) {
+                showToast('لا توجد حجوزات لمعاينتها حالياً');
+                return;
+            }
+            document.getElementById('printableArea').innerHTML = generateDailyReportHTML();
+            document.getElementById('pdfPreviewModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closePdfPreviewModal() {
+            document.getElementById('pdfPreviewModal').classList.add('hidden');
+        }
+
+        function copyReportAsText() {
+            if (bookings.length === 0) return;
+            const reportDate = document.getElementById('adminDateFilter').value || TODAY_ISO;
+            const activeBookings = bookings.filter(b => b.status !== 'cancelled');
+            const totalRevenue = activeBookings.reduce((sum, b) => sum + Number(b.totalPrice), 0);
+
+            const lines = [
+                `📊 تقرير حجوزات FAHD KHALED BARBERSHOP`,
+                `📅 التاريخ: ${reportDate}`,
+                `💰 إجمالي الإيراد: ${totalRevenue} ج (${activeBookings.length} حجز)`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                ...bookings.map(b => {
+                    const endMins = Number(b.startMins) + Number(b.durationMins);
+                    return `• ${b.clientName} (${b.clientPhone}) | الحلاق: ${b.barberName} | ${formatOffsetToTime(b.startMins)}-${formatOffsetToTime(endMins)} | ${b.services.join('+')} | ${b.totalPrice} ج`;
+                })
+            ].join('\n');
+
+            const temp = document.createElement('textarea');
+            temp.value = lines;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ تقرير اليوم كنص بنجاح');
+        }
+
+        async function exportBookingsPDF() {
+            if (bookings.length === 0) {
+                showToast('لا توجد حجوزات لتنزيلها حالياً');
+                return;
+            }
+
+            const btn = document.getElementById('exportPdfBtn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>جاري تجهيز ملف PDF...</span>`;
+
+            const reportDate = document.getElementById('adminDateFilter').value || TODAY_ISO;
+            const reportContainer = document.getElementById('pdfReportContent');
+            reportContainer.innerHTML = generateDailyReportHTML();
+
+            try {
+                const fileName = `Fahd-Khaled-Bookings-${reportDate}.pdf`;
+                const opt = {
+                    margin: [8, 8, 8, 8],
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+
+                await html2pdf().set(opt).from(reportContainer).save();
+                showToast('تم تنزيل تقرير الحجوزات PDF بنجاح!');
+
+                document.getElementById('clearModalTitle').textContent = 'تم تنزيل ملف PDF بنجاح!';
+                document.getElementById('clearModalDesc').textContent = 'تم حفظ التقرير على جهازك. هل ترغب في مسح جميع حجوزات اليوم لبدء يوم جديد؟';
+                document.getElementById('clearBookingsModal').classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+                showToast('افتح المعاينة واضغط "طباعة / حفظ" لحفظ الملف كـ PDF');
+                openPdfPreviewModal();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                lucide.createIcons();
+            }
+        }
+
+        function openClearConfirmModal() {
+            if (bookings.length === 0) {
+                showToast('سجل الحجوزات فارغ بالفعل');
+                return;
+            }
+            document.getElementById('clearModalTitle').textContent = 'مسح جميع الحجوزات؟';
+            document.getElementById('clearModalDesc').textContent = 'هل أنت متأكد من مسح جميع حجوزات اليوم بعد تنزيل التقرير؟ سيتم تصفير السجل لبدء يوم جديد.';
+            document.getElementById('clearBookingsModal').classList.remove('hidden');
+        }
+
+        function closeClearConfirmModal() {
+            document.getElementById('clearBookingsModal').classList.add('hidden');
+        }
+
+        function executeClearBookings() {
+            bookings = [];
+            saveData();
+            closeClearConfirmModal();
+            closePdfPreviewModal();
+            refreshAdminDashboard();
+            updateMyBookingsBadge();
+            showToast('تم مسح جميع الحجوزات وتصفير اليوم بنجاح');
+        }
+
+        // ==================== ADMIN: MANAGE SERVICES, PRICES & DURATIONS ====================
+        function renderAdminServices() {
+            const container = document.getElementById('adminServicesList');
+            container.innerHTML = services.map(s => `
+                <div class="rounded-2xl bg-brand-card border border-brand-border p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-neutral-400 block">${s.category}</span>
+                            <h4 class="text-xs font-extrabold text-white mt-0.5">${s.name} ${s.startsFrom ? '<span class="text-amber-400">(يبدأ من)</span>' : ''}</h4>
+                        </div>
+                        <button type="button" onclick="deleteService('${s.id}')" class="p-1.5 rounded-lg text-red-400 hover:bg-red-500/10">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-brand-border">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] text-neutral-400">السعر:</span>
+                            <input type="number" value="${s.price}" onchange="updateServiceField('${s.id}', 'price', this.value)" class="w-20 bg-[#0a0a0a] border border-brand-border rounded-lg px-2 py-1 text-xs font-bold text-white text-center focus:outline-none focus:border-white">
+                            <span class="text-[11px] text-neutral-400">ج</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 justify-end">
+                            <span class="text-[11px] text-neutral-400">المدة:</span>
+                            <input type="number" value="${s.duration}" onchange="updateServiceField('${s.id}', 'duration', this.value)" class="w-16 bg-[#0a0a0a] border border-brand-border rounded-lg px-2 py-1 text-xs font-bold text-white text-center focus:outline-none focus:border-white">
+                            <span class="text-[11px] text-neutral-400">د</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function updateServiceField(id, field, val) {
+            const idx = services.findIndex(s => s.id === id);
+            if (idx !== -1 && Number(val) > 0) {
+                services[idx][field] = Number(val);
+                saveData();
+                showToast('تم تحديث بيانات الخدمة');
+            }
+        }
+
+        function addNewService() {
+            const name = document.getElementById('newServiceName').value.trim();
+            const category = document.getElementById('newServiceCategory').value;
+            const price = Number(document.getElementById('newServicePrice').value);
+            const duration = Number(document.getElementById('newServiceDuration').value) || 30;
+            const startsFrom = document.getElementById('newServiceStartsFrom').checked;
+
+            if (!name || !price || price <= 0) {
+                showToast('يرجى إدخال اسم الخدمة والسعر');
+                return;
+            }
+
+            services.push({
+                id: 's-' + Date.now(),
+                name,
+                category,
+                price,
+                duration,
+                startsFrom
+            });
+
+            saveData();
+            document.getElementById('newServiceName').value = '';
+            document.getElementById('newServicePrice').value = '';
+            document.getElementById('newServiceStartsFrom').checked = false;
+            renderAdminServices();
+            renderCategories();
+            showToast('تمت إضافة الخدمة للمنيو');
+        }
+
+        function deleteService(id) {
+            services = services.filter(s => s.id !== id);
+            saveData();
+            renderAdminServices();
+            renderCategories();
+            showToast('تم حذف الخدمة');
+        }
+
+        // ==================== ADMIN: WALK-IN QUICK BOOKING ====================
+        function openWalkInModal() {
+            const barberSelect = document.getElementById('walkInBarberSelect');
+            barberSelect.innerHTML = BARBERS.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+
+            const serviceSelect = document.getElementById('walkInServiceSelect');
+            serviceSelect.innerHTML = services.map(s => `<option value="${s.id}">${s.name} (${formatPriceLabel(s)} - ${formatDurationArabic(s.duration)})</option>`).join('');
+
+            updateWalkInTimeOptions();
+            document.getElementById('walkInModal').classList.remove('hidden');
+        }
+
+        function updateWalkInTimeOptions() {
+            const barberId = document.getElementById('walkInBarberSelect').value;
+            const serviceId = document.getElementById('walkInServiceSelect').value;
+            const serviceObj = services.find(s => s.id === serviceId);
+            const dur = serviceObj ? serviceObj.duration : 25;
+
+            const timeSelect = document.getElementById('walkInTimeSelect');
+            let opts = '';
+            for (let m = OPEN_OFFSET_MINS; m < CLOSE_OFFSET_MINS; m += 20) {
+                const avail = isSlotAvailable(barberId, TODAY_ISO, m, dur);
+                if (avail) {
+                    opts += `<option value="${m}">${formatOffsetToTime(m)} - ${formatOffsetToTime(m + dur)}</option>`;
+                }
+            }
+            timeSelect.innerHTML = opts || `<option value="">لا توجد مواعيد متاحة اليوم لهذا الحلاق</option>`;
+        }
+
+        function closeWalkInModal() {
+            document.getElementById('walkInModal').classList.add('hidden');
+        }
+
+        function saveWalkInBooking() {
+            const name = document.getElementById('walkInName').value.trim() || 'عميل بالصالون';
+            const phone = document.getElementById('walkInPhone').value.trim() || 'حجز مباشر';
+            const barberId = document.getElementById('walkInBarberSelect').value;
+            const serviceId = document.getElementById('walkInServiceSelect').value;
+            const startMinsVal = document.getElementById('walkInTimeSelect').value;
+
+            if (startMinsVal === '') {
+                showToast('لا يوجد موعد متاح');
+                return;
+            }
+
+            const barberObj = BARBERS.find(b => b.id === barberId);
+            const serviceObj = services.find(s => s.id === serviceId);
+            if (!serviceObj || !barberObj) return;
+
+            bookings.unshift({
+                id: 'WK-' + Math.floor(100 + Math.random() * 900),
+                barberId: barberObj.id,
+                barberName: barberObj.name,
+                clientName: name,
+                clientPhone: phone,
+                date: TODAY_ISO,
+                startMins: Number(startMinsVal),
+                durationMins: serviceObj.duration,
+                services: [serviceObj.name],
+                totalPrice: serviceObj.price,
+                hasStartsFrom: serviceObj.startsFrom,
+                status: 'confirmed',
+                notes: 'حجز سريع من الإدارة'
+            });
+
+            saveData();
+            closeWalkInModal();
+            refreshAdminDashboard();
+            showToast('تم تسجيل الحجز السريع');
+        }
+    </script>
+</body>
+</html>
